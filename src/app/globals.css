@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #1E3A2F;
+  --color-forest-dark: #12241D;
+  --color-forest-light: #2D5847;
+  --color-amber: #C97D2E;
+  --color-amber-dark: #A06020;
+  --color-amber-light: #DF994E;
+  --color-cream: #F5F0E8;
+  --color-cream-dark: #E2DBD0;
+  --color-dark: #121212;
+  --color-dark-pure: #0a0a0a;
+  --color-dark-card: #181818;
+  
+  --font-serif: var(--font-playfair), serif;
+  --font-sans: var(--font-inter), sans-serif;
+}
+
+:root {
+  --background: #121212;
+  --foreground: #F5F0E8;
+  --font-playfair: "Playfair Display", serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E3A2F;
+  border-radius: 4px;
+  border: 2px solid #0a0a0a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C97D2E;
+}
+
+/* Speakeasy Custom Utilities */
+.glass-panel {
+  background: rgba(24, 24, 24, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-heavy {
+  background: rgba(18, 18, 18, 0.9);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(201, 125, 46, 0.15);
+}
+
+.text-shadow-glow {
+  text-shadow: 0 0 10px rgba(201, 125, 46, 0.3);
+}
+
+.border-glow {
+  box-shadow: 0 0 15px rgba(201, 125, 46, 0.1);
+}
+
+/* 3D Card Flip styling */
+.perspective-1000 {
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Highly robust 3D Card Flip system */
+.card-inner-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+}
+
+.perspective-1000:hover .card-inner-shell {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+.card-face-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+  -webkit-transform: rotateY(0deg);
+  z-index: 2;
+}
+
+.card-face-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+  z-index: 1;
+}
+
+/* Selection color */
+::selection {
+  background: #C97D2E;
+  color: #121212;
+}
+
+/* Hide default cursor on desktop when custom cursor is active */
+@media (min-width: 1024px) {
+  .custom-cursor-active {
+    cursor: none !important;
+  }
+  .custom-cursor-active a,
+  .custom-cursor-active button,
+  .custom-cursor-active select,
+  .custom-cursor-active input,
+  .custom-cursor-active textarea,
+  .custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Kinetic Typography Marquee Animation */
+@keyframes marquee-loop {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  animation: marquee-loop 32s linear infinite;
+  white-space: nowrap;
+}
+
+.kinetic-marquee-text {
+  transition: color 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kinetic-marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.kinetic-marquee-container:hover .kinetic-marquee-text {
+  color: var(--color-amber) !important;
+  opacity: 0.35 !important;
+}
